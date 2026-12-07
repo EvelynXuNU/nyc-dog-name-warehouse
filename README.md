@@ -137,11 +137,13 @@ The pipeline checks source and raw-load completeness, identifier uniqueness, and
 
 Evidence:
 
+- [Independent verifier review](docs/verification-review.md)
 - [Warehouse build summary](docs/validation.json)
 - [Independent raw-to-export audit](docs/independent_validation.json)
 - [Identical-snapshot reload check](docs/reload_validation.json)
 - [Verification SQL](sql/verify_warehouse.sql)
 - [Source geography provenance](data/reference/manifest.json)
+- [Recording script factual checks](docs/recording_validation.json)
 
 ## Interpretation and limitations
 

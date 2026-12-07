@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "narration_written_words": 275,
+  "target_duration": "2:40; actual narration must be rehearsed and timed",
+  "checks": {
+    "city_share_1_26": true,
+    "zip_11370_count": true,
+    "zip_11370_share_4_22": true,
+    "difference_2_96_pp": true,
+    "zip_10025_luna_first": true,
+    "zip_10025_luna_24": true,
+    "zip_10025_luna_1_11": true,
+    "zip_10025_luna_below_city": true,
+    "zip_10025_milo_above_city": true,
+    "dbt_22_pass": true,
+    "threshold_restored": true,
+    "video_required": true
+  },
+  "word_count_method": "Whitespace-separated words in blockquoted narration; numbers expand when spoken",
+  "estimated_spoken_words": 310
+}
