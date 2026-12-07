@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "method": "Independent pandas recomputation from unmodified API JSONL; compared with Snowflake dbt export",
+  "raw_rows": 96459,
+  "eligible_rows": 92995,
+  "observed_name_zip_pairs_checked": 64216,
+  "maximum_percentage_point_error": 1.4210854715202004e-14,
+  "quality_classifications_match": true,
+  "all_local_counts_match": true,
+  "all_denominators_match": true,
+  "luna_zip_comparisons": 196
+}

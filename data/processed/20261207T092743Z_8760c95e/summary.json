@@ -1,0 +1,180 @@
+{
+  "batch_id": "20261207T092743Z_8760c95e",
+  "extract_year": 2026,
+  "retrieved_at": "2026-12-07T09:27:43.690091+00:00",
+  "source_url": "https://data.cityofnewyork.us/resource/nu7n-tubp.json",
+  "source_rows_updated_at": 1784128853,
+  "api_count_before": 96459,
+  "api_count_after": 96459,
+  "row_count": 96459,
+  "sha256": "0e34fc43d1fca3a81d3875a8dc79222c0b2ba67fe442fc7117e67cfd8cedf5b0",
+  "pagination": "keyset on Socrata :id ASC",
+  "exported_at": "2026-12-07T09:46:28.994430+00:00",
+  "warehouse_model": "DBT_DB.DOG_NAMES.MART_DOG_NAME_COMPARISON",
+  "raw_records": 96459,
+  "eligible_records": 92995,
+  "excluded_records": 3464,
+  "zip_codes": 196,
+  "distinct_names": 14616,
+  "mart_rows": 2864736,
+  "zero_count_rows": 2800520,
+  "export_format": "Nonzero mart rows; absent ZIP/name pairs reconstructed as zero using mart denominators. No raw license records exported.",
+  "dbt_results": [
+    {
+      "unique_id": "seed.nyc_dog_names.nyc_zctas",
+      "status": "success",
+      "failures": null,
+      "execution_time": 1.7054247856140137
+    },
+    {
+      "unique_id": "test.nyc_dog_names.source_not_null_dog_licenses_DOG_LICENSES_payload.00fa9a733d",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.7840192317962646
+    },
+    {
+      "unique_id": "test.nyc_dog_names.source_not_null_dog_licenses_DOG_LICENSES_source_row_id.6dd54ed153",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.41446924209594727
+    },
+    {
+      "unique_id": "test.nyc_dog_names.source_unique_dog_licenses_DOG_LICENSES_source_row_id.64851027a1",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.5766258239746094
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_nyc_zctas_zipcode.8498ea162b",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.44295215606689453
+    },
+    {
+      "unique_id": "test.nyc_dog_names.unique_nyc_zctas_zipcode.9c3c089b76",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.4292471408843994
+    },
+    {
+      "unique_id": "model.nyc_dog_names.stg_dog_licenses",
+      "status": "success",
+      "failures": null,
+      "execution_time": 1.8999910354614258
+    },
+    {
+      "unique_id": "test.nyc_dog_names.accepted_values_stg_dog_licenses_eligibility_reason__eligible__missing_or_placeholder_name__invalid_zip_format__outside_zcta_reference.07862a9f60",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.42995405197143555
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_stg_dog_licenses_extract_year.8c5b30a80f",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.0052721500396729
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_stg_dog_licenses_is_eligible.e537171ee7",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.1030750274658203
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_stg_dog_licenses_source_row_id.b7427c02d7",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.3512139320373535
+    },
+    {
+      "unique_id": "test.nyc_dog_names.unique_stg_dog_licenses_source_row_id.07db4f7644",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.39545392990112305
+    },
+    {
+      "unique_id": "model.nyc_dog_names.agg_zip_dog_names",
+      "status": "success",
+      "failures": null,
+      "execution_time": 1.757842779159546
+    },
+    {
+      "unique_id": "test.nyc_dog_names.aggregate_integrity",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.234278917312622
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_agg_zip_dog_names_dog_name.105211ae39",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.1786561012268066
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_agg_zip_dog_names_local_count.79ab40fff3",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.6218740940093994
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_agg_zip_dog_names_zipcode.aada90f845",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.9438869953155518
+    },
+    {
+      "unique_id": "test.nyc_dog_names.reconcile_counts",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.4964940547943115
+    },
+    {
+      "unique_id": "test.nyc_dog_names.relationships_agg_zip_dog_names_zipcode__zipcode__ref_nyc_zctas_.2976eb5590",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.5137491226196289
+    },
+    {
+      "unique_id": "model.nyc_dog_names.mart_dog_name_comparison",
+      "status": "success",
+      "failures": null,
+      "execution_time": 1.7586238384246826
+    },
+    {
+      "unique_id": "test.nyc_dog_names.mart_grid_complete",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.5303380489349365
+    },
+    {
+      "unique_id": "test.nyc_dog_names.mart_integrity",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.7221481800079346
+    },
+    {
+      "unique_id": "test.nyc_dog_names.mart_matches_counts",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.6008238792419434
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_mart_dog_name_comparison_difference_pp.27817dc3d6",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 0.34955286979675293
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_mart_dog_name_comparison_dog_name.ab49bc51f4",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.1976311206817627
+    },
+    {
+      "unique_id": "test.nyc_dog_names.not_null_mart_dog_name_comparison_zipcode.b873676014",
+      "status": "pass",
+      "failures": 0,
+      "execution_time": 1.0642192363739014
+    }
+  ]
+}

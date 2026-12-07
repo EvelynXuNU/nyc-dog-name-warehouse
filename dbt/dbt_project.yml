@@ -1,0 +1,18 @@
+name: nyc_dog_names
+version: '1.0.0'
+config-version: 2
+profile: nyc_dog_names
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+clean-targets: [target, dbt_packages]
+models:
+  nyc_dog_names:
+    +materialized: table
+seeds:
+  nyc_dog_names:
+    nyc_zctas:
+      +column_types:
+        zipcode: varchar(5)
+vars:
+  raw_schema: DOG_NAMES_RAW

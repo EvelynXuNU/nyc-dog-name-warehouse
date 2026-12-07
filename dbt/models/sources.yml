@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: dog_licenses
+    database: '{{ target.database }}'
+    schema: '{{ var("raw_schema") }}'
+    tables:
+      - name: DOG_LICENSES
+        description: One validated extract-year snapshot. Each source row is a license period, not a unique dog.
+        columns:
+          - name: source_row_id
+            data_tests: [not_null, unique]
+          - name: payload
+            data_tests: [not_null]

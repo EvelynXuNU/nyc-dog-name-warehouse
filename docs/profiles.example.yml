@@ -1,0 +1,13 @@
+nyc_dog_names:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: YOUR_ORGANIZATION-YOUR_ACCOUNT
+      user: YOUR_USERNAME
+      authenticator: oauth_authorization_code
+      role: YOUR_EXISTING_ROLE
+      database: YOUR_EXISTING_DATABASE
+      warehouse: YOUR_EXISTING_WAREHOUSE
+      schema: DOG_NAMES
+      threads: 1

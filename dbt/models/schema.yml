@@ -1,0 +1,44 @@
+version: 2
+seeds:
+  - name: nyc_zctas
+    description: 2020 Census ZCTA codes clipped to NYC, retrieved from NYC Open Data 35j5-n34v. Not a complete USPS ZIP list.
+    columns:
+      - name: zipcode
+        data_tests: [unique, not_null]
+models:
+  - name: stg_dog_licenses
+    description: One source license period; all raw rows retained with mutually exclusive eligibility reasons.
+    columns:
+      - name: source_row_id
+        data_tests: [unique, not_null]
+      - name: extract_year
+        data_tests: [not_null]
+      - name: is_eligible
+        data_tests: [not_null]
+      - name: eligibility_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [eligible, missing_or_placeholder_name, invalid_zip_format, outside_zcta_reference]
+  - name: agg_zip_dog_names
+    description: Observed name counts and shares at extraction year / ZIP / normalized name grain. Denominators include all eligible names.
+    columns:
+      - name: zipcode
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('nyc_zctas'), field: zipcode}
+      - name: dog_name
+        data_tests: [not_null]
+      - name: local_count
+        data_tests: [not_null]
+  - name: mart_dog_name_comparison
+    description: Complete eligible ZIP / name grid per extract year, including zero local counts. Citywide means the same ZCTA-matched, usable-name population.
+    columns:
+      - name: zipcode
+        data_tests: [not_null]
+      - name: dog_name
+        data_tests: [not_null]
+      - name: difference_pp
+        description: 100 * (local_share - city_share); a difference in percentage points, not relative percent growth.
+        data_tests: [not_null]

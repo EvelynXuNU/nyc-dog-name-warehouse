@@ -1,0 +1,11 @@
+{
+  "extract_year": 2026,
+  "retrieved_at": "2026-12-07T09:27:43.690091+00:00",
+  "source_url": "https://data.cityofnewyork.us/resource/nu7n-tubp.json",
+  "source_rows_updated_at": 1784128853,
+  "api_count_before": 96459,
+  "api_count_after": 96459,
+  "row_count": 96459,
+  "sha256": "0e34fc43d1fca3a81d3875a8dc79222c0b2ba67fe442fc7117e67cfd8cedf5b0",
+  "pagination": "keyset on Socrata :id ASC"
+}

@@ -1,0 +1,6 @@
+{
+  "source_url": "https://data.cityofnewyork.us/resource/35j5-n34v.json",
+  "retrieved_at": "2026-12-07T09:21:34.915900+00:00",
+  "row_count": 221,
+  "definition": "2020 Census ZCTAs clipped to NYC; approximate ZIP geography, not a complete USPS ZIP list"
+}
