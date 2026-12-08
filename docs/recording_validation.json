@@ -1,22 +1,30 @@
 {
   "status": "passed",
   "reviewed_on": "2026-12-08",
-  "narration_written_words": 283,
+  "narration_written_words": 290,
   "word_count_method": "Whitespace-separated blockquoted narration",
-  "estimated_spoken_words": "approximately 310\u2013320 after expanding numbers and dbt",
-  "target_duration": "Approximately 2:40; rehearse with screen transitions and keep final video between 2 and 3 minutes",
+  "target_duration": "About 2:40; actual recording must be timed and remain between 2 and 3 minutes",
+  "demo_route": [
+    "README architecture",
+    "Dashboard map and filter",
+    "Local name comparison"
+  ],
+  "live_warehouse_or_api_rerun": false,
+  "independent_script_verdict": "Approved for factual accuracy; no further changes needed while user records",
   "checks": {
-    "luna_city_share_1_26": true,
-    "zip_11370_count_10_of_237": true,
-    "zip_11370_share_4_22": true,
-    "difference_2_96_pp": true,
+    "citywide_luna_count_1173": true,
+    "citywide_denominator_92995": true,
+    "citywide_luna_share_1_26": true,
     "zip_10025_luna_first": true,
-    "zip_10025_luna_24": true,
+    "zip_10025_luna_count_24": true,
+    "zip_10025_denominator_2156": true,
     "zip_10025_luna_share_1_11": true,
-    "luna_below_citywide": true,
-    "milo_above_citywide": true,
-    "threshold_restored_before_finish": true,
-    "new_dashboard_labels_match": true,
-    "real_video_required": true
+    "local_luna_share_below_citywide": true,
+    "restore_filter_to_100": true,
+    "two_preloaded_tabs": true,
+    "no_unimplemented_airflow_claim": true,
+    "real_video_required": true,
+    "tooltip_11377_rounded": true,
+    "tooltip_calculation_retains_precision": true
   }
 }

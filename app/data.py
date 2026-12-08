@@ -52,3 +52,21 @@ def top_names(counts, zipcode, limit=10):
         .head(limit)
         .copy()
     )
+
+
+def comparison_hover_data(frame):
+    """Format tooltip text before Plotly to avoid signed-format fallbacks."""
+    labels = []
+    for row in frame.itertuples(index=False):
+        difference = round(float(row.difference_pp), 2)
+        difference_label = f"{difference:+.2f}" if difference else "0.00"
+        labels.append(
+            [
+                f"{int(row.local_count):,}",
+                f"{int(row.zip_total):,}",
+                f"{row.local_share:.2%}",
+                f"{row.city_share:.2%}",
+                difference_label,
+            ]
+        )
+    return labels

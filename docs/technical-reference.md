@@ -82,6 +82,8 @@ difference_pp   = 100 × (local_share - city_share)
 
 A 4% local share and a 2% citywide share produce **+2 percentage points**. Counts and shares are always displayed together.
 
+Percentages and percentage-point differences are displayed to two decimal places. Calculations and the saved aggregate data retain their full precision.
+
 ### Cleaning and geography
 
 Names are trimmed, repeated whitespace is collapsed, and case is standardized. Punctuation and spellings remain distinct. The placeholder list is explicit: blank, `UNKNOWN`, `NAME NOT PROVIDED`, `NOT PROVIDED`, `UNNAMED`, `NO NAME`, `NONE`, `N/A`, `NA`, and `TBD`. These labels can occasionally be literal names; this is a documented classification choice, not an assertion about individual dogs.

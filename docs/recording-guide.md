@@ -1,51 +1,52 @@
-# Recording script — about 2 minutes 40 seconds
+# Clear walkthrough script — about 2 minutes 40 seconds
 
-Use the narration as a starting point and say it in your own words. Read only the blockquotes; italic text describes what to show. Leave time for the clicks and scrolling. Rehearse once with a timer and keep the finished video between two and three minutes.
+Read the blockquoted narration. The italic directions are actions, not words to read aloud. You only need two loaded tabs: the [README diagram](https://github.com/EvelynXuNU/nyc-dog-name-warehouse#how-it-works) and the dashboard. Rehearse at a comfortable pace and keep the final video between two and three minutes.
 
-## Set up
+Start with **Luna**, **Minimum eligible records per ZIP = 100**, **Geographic view**, and **Choose a ZIP code = 10025**. The figures below refer to the committed 2026 snapshot.
 
-- Open the dashboard and the README architecture diagram in separate tabs. Keep account settings and authentication screens out of the recording.
-- Start with **Luna**, **Minimum eligible records per ZIP = 100**, **Geographic view**, and **Choose a ZIP code = 10025**.
-- These examples use the committed 2026 snapshot. If the data is refreshed, check the numbers before recording.
+## 1. Start on the README diagram — about 15 seconds
 
-## 0:00–0:20 — The question
+> My project looks at which dog names are popular in different parts of New York City. I wanted to compare how common a name is in one ZIP code with how common it is across the city.
 
-*Show the dashboard title and the finding about Luna.*
+## 2. Explain the pipeline — about 40 seconds
 
-> I wanted to see whether New York's favorite dog names are also favorites in particular ZIP codes. Comparing raw counts would favor larger samples, so I compared each name's local share with its share across the city. The project is called Good Names, New York.
+*Stay on the diagram and follow the arrows from the API to the dashboard.*
 
-## 0:20–0:50 — The pipeline
+> The data comes from NYC Open Data. Python downloads it and checks that all the records arrived. I load the original records into Snowflake, then use dbt to create three tables.
+>
+> The first cleans up names and ZIP codes and marks records we can’t use. The second counts names in each ZIP and calculates their percentages. The third adds the citywide percentage for each name. Streamlit uses these results for the dashboard.
 
-*Switch to the README architecture diagram.*
+## 3. Switch to the dashboard and show the map — about 40 seconds
 
-> Python downloads the data from NYC Open Data and checks that the download is complete. I load the original JSON into Snowflake, then use dbt to build three tables: staging records, local name counts, and a comparison table. The Streamlit app reads a saved aggregate export, so the demo uses a consistent snapshot and opens without a database login.
+*Keep Luna selected. Change the minimum from 100 to 500, then back to 100.*
 
-## 0:50–1:25 — The finding
+> Here I’ve selected Luna. Across the records included in this project, 1.26 percent have the name Luna. The map shows where Luna is more or less common than that percentage.
+>
+> The minimum-sample filter lets me hide ZIP codes with fewer records. I’ll change it from one hundred to five hundred. The citywide percentage stays the same, and I’ll switch it back to one hundred.
 
-*Return to the dashboard and scroll to “Top names in this ZIP.” Keep ZIP 10025 selected. Point to Luna's bar and the citywide diamond, then Milo's.*
+## 4. Scroll to “Top names in this ZIP” — about 40 seconds
 
-> Here's the result I found interesting. In ZIP 10025, Luna ranks first, with twenty-four records. But its local share is 1.11 percent, slightly below the 1.26 percent citywide share. Milo's local share is above its citywide share. The bars and diamonds make that distinction visible: being a local favorite doesn't necessarily mean a name is unusually common there.
+*Select ZIP 10025. Point to Luna’s bar and diamond.*
 
-## 1:25–2:00 — The map and sample size
+> In ZIP 10025, Luna is first with twenty-four records. That is 1.11 percent of this ZIP’s records. The diamond shows the citywide percentage of 1.26 percent.
+>
+> So Luna is the most popular name within this ZIP, but a slightly smaller percentage of records here are Luna than in the city overall. The bar and diamond let us compare those two percentages.
 
-*Scroll back to the map. Show the printed comparison for ZIP 11370. Move the minimum from 100 to 500, then return it to 100.*
+## 5. Finish with the chart visible — about 25 seconds
 
-> The map shows where Luna is above or below that citywide share. In ZIP 11370, ten of 237 records are Luna: 4.22 percent, or 2.96 percentage points above the benchmark. That's only ten records, so sample size matters. Raising the minimum hides smaller samples, while the citywide comparison stays fixed.
+> I checked that the dashboard’s numbers match the original data. This is a saved copy of the data, so live updates are not part of this demo.
+>
+> I’m counting license records because one dog can appear again when its license is renewed. The map uses approximate ZIP areas. The README explains how to run the project.
 
-## 2:00–2:25 — Two choices and the checks
+## What the local comparison means
 
-*Open “Data & methodology,” or briefly show the dbt model files in the repository.*
+These are two different comparisons:
 
-> One choice was to count license records, because renewals prevent treating every record as a different dog. I also kept zero counts for names absent from a ZIP. I checked the warehouse with dbt tests and matched every observed name-and-ZIP count back to the original download.
+- **Rank within ZIP 10025:** Luna has 24 records, more than any other name in that ZIP.
+- **Percentage across places:** 24 of 2,156 records in that ZIP are Luna, or 1.11%. Citywide, 1,173 of 92,995 eligible records are Luna, or 1.26%.
 
-## 2:25–2:40 — Close
-
-*Leave the map visible or return to the README.*
-
-> The geographic areas approximate postal ZIP codes, and these results describe licensing records. The repository includes the pipeline, tests, and instructions to reproduce the dashboard.
+Luna can rank first locally while representing a slightly smaller percentage locally than citywide. The bar shows 1.11%; the diamond shows 1.26% on the same scale. You do not need to explain Milo or read the large denominators during the recording.
 
 ## Before submitting
 
-- Check that your recording includes the pipeline and a live dashboard demonstration, has clear audio, and lasts 2–3 minutes without exceeding 3 minutes.
-- Confirm that the instructor and TA can access the private repository. Their invitations require acceptance.
-- Submit the repository link and narrated video through Canvas. The script and screenshots do not replace the required recording.
+Check the actual duration, clear audio, and a visible dashboard demonstration. Confirm that `adashofdata` and `Hibb-bb` can access the repository, then submit the repository link and your narrated video through Canvas. The script and screenshots do not replace the required recording.

@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from app.data import load_snapshot, name_comparisons, top_names
+from app.data import comparison_hover_data, load_snapshot, name_comparisons, top_names
 
 st.set_page_config(page_title="Good Names, New York", page_icon="🐾", layout="wide")
 st.markdown(
@@ -142,8 +142,8 @@ else:
                 marker_line_color="white",
                 marker_line_width=0.55,
                 colorbar={"title": "Difference<br>(pp)", "thickness": 12, "len": 0.65},
-                customdata=comparisons[["local_count", "zip_total", "local_share", "city_share"]],
-                hovertemplate="ZIP %{location}<br>%{customdata[0]:,} / %{customdata[1]:,} records<br>Local: %{customdata[2]:.2%}<br>Citywide: %{customdata[3]:.2%}<br>Difference: %{z:+.2f} pp<extra></extra>",
+                customdata=comparison_hover_data(comparisons),
+                hovertemplate="ZIP %{location}<br>%{customdata[0]} / %{customdata[1]} records<br>Local: %{customdata[2]}<br>Citywide: %{customdata[3]}<br>Difference: %{customdata[4]} pp<extra></extra>",
             )
         )
         fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator")
@@ -179,8 +179,8 @@ else:
                 y=displayed.zipcode,
                 orientation="h",
                 marker_color=["#127c75" if x >= 0 else "#bf6346" for x in displayed.difference_pp],
-                customdata=displayed[["local_count", "zip_total", "local_share", "city_share"]],
-                hovertemplate="ZIP %{y}<br>Local: %{customdata[2]:.2%}<br>Citywide: %{customdata[3]:.2%}<br>%{customdata[0]:,} / %{customdata[1]:,} records<br>%{x:+.2f} pp<extra></extra>",
+                customdata=comparison_hover_data(displayed),
+                hovertemplate="ZIP %{y}<br>Local: %{customdata[2]}<br>Citywide: %{customdata[3]}<br>%{customdata[0]} / %{customdata[1]} records<br>Difference: %{customdata[4]} pp<extra></extra>",
             )
         )
         fig.add_vline(x=0, line_color="#637174", line_width=1)

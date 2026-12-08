@@ -31,13 +31,15 @@ Stored evidence documents 22 passing dbt tests and a successful identical-snapsh
 
 ## Recording script improvement
 
-The previous document was a recording outline. It is now a complete first-person script with six timed narration segments, explicit screen directions, verified examples, and preflight and submission checks.
+The final script uses two loaded tabs and five short sections: the README architecture diagram, the pipeline explanation, the dashboard map/filter, the local comparison chart, and the closing checks and limitations. Screen directions are separated from the spoken words. The narration contains 290 whitespace-delimited written words and targets about 2:40 with demonstrations; the actual recording must be rehearsed and timed.
 
-The revised narration contains 283 whitespace-delimited written words, or approximately 310–320 spoken words after reading numbers aloud. Allow 20–30 seconds for transitions and demonstrations, rehearse with a timer, and keep the final recording between two and three minutes. The script focuses on the Luna finding, the pipeline, and the choices behind the comparison; testing is summarized in one sentence.
+The separate verifier approved this frozen version for factual accuracy. It checked Luna's first-place rank and 24 records in ZIP 10025, the 1.11% local share and 1.26% citywide share, and the appendix denominators. The script explains that the bar and diamond compare percentages, while local rank compares names within one ZIP. It also explains the saved copy, renewals, and approximate ZIP geography in plain language.
 
-Every numerical example was checked: Luna's 1.26% citywide share; 10 of 237 records and a 4.22% share in ZIP 11370; the +2.96 percentage-point difference; and Luna's first-place local rank, 24 records, and 1.11% share in ZIP 10025. The script also correctly describes Milo's above-citywide local share.
+See [the final script](recording-guide.md) and [its factual checks](recording_validation.json). The separate verifier also approved the refreshed chart screenshots.
 
-See [the final script](recording-guide.md) and [its factual checks](recording_validation.json). The separate verifier also inspected the refreshed map and local-name screenshots and approved them: charts, labels, legend, geographic note, ZIP selector, and displayed values are complete and consistent with the app and script.
+## Tooltip precision correction
+
+The reported ZIP 11377 hover previously exposed a full-precision difference. Tooltip text is now formatted before being passed to Plotly. The displayed difference is **+0.34 pp**, while the calculation remains **0.340778044041164**. Local and citywide shares display **1.60%** and **1.26%**. The same formatting is used for the ZIP comparison chart. A regression assertion checks the actual Plotly payload, and the corrected tooltip was confirmed in the browser.
 
 ## Verification limits and remaining submission work
 
