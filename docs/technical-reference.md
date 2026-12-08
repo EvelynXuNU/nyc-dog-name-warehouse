@@ -127,4 +127,3 @@ docs/               Validation evidence and recording guide
 .local/             Ignored account and runtime configuration
 data/raw/           Ignored original API records and extraction manifests
 ```
-
