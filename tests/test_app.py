@@ -11,7 +11,7 @@ def test_dashboard_renders_and_all_selectors_work():
 
     app = AppTest.from_file("app/streamlit_app.py").run(timeout=30)
     assert not app.exception
-    assert len(app.metric) == 4
+    assert len(app.metric) == 3
     assert app.selectbox[0].value == "LUNA"
     app.selectbox[0].select("BELLA").run(timeout=30)
     assert not app.exception

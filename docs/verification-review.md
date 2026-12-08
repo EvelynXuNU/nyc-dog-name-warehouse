@@ -2,7 +2,7 @@
 
 **Verdict: approve the core implementation and revised recording script. No blocking correctness or quality defects were found.**
 
-Reviewed on December 7, 2026 by a separate verifier working read-only. The implementation reviewed is commit `60e00c0`; this follow-up changes documentation and review evidence, not pipeline or dashboard behavior.
+A separate verifier reviewed the core implementation on December 7, 2026, then reviewed the presentation changes on December 8. The follow-up covers the compact dashboard layout, selected-name highlight, shorter README, and conversational recording script. Data, SQL models, and pipeline logic are unchanged. The 12 Python tests passed again.
 
 ## Fresh independent checks
 
@@ -33,17 +33,17 @@ Stored evidence documents 22 passing dbt tests and a successful identical-snapsh
 
 The previous document was a recording outline. It is now a complete first-person script with six timed narration segments, explicit screen directions, verified examples, and preflight and submission checks.
 
-The narration contains 275 whitespace-delimited written words, or roughly 310 spoken words after reading numbers aloud. Allow 20–30 seconds for transitions and demonstrations. Aim for approximately 2:40–2:55, rehearse with a timer, and ensure the final recording is between two and three minutes.
+The revised narration contains 283 whitespace-delimited written words, or approximately 310–320 spoken words after reading numbers aloud. Allow 20–30 seconds for transitions and demonstrations, rehearse with a timer, and keep the final recording between two and three minutes. The script focuses on the Luna finding, the pipeline, and the choices behind the comparison; testing is summarized in one sentence.
 
 Every numerical example was checked: Luna's 1.26% citywide share; 10 of 237 records and a 4.22% share in ZIP 11370; the +2.96 percentage-point difference; and Luna's first-place local rank, 24 records, and 1.11% share in ZIP 10025. The script also correctly describes Milo's above-citywide local share.
 
-See [the final script](recording-guide.md) and [its factual checks](recording_validation.json).
+See [the final script](recording-guide.md) and [its factual checks](recording_validation.json). The separate verifier also inspected the refreshed map and local-name screenshots and approved them: charts, labels, legend, geographic note, ZIP selector, and displayed values are complete and consistent with the app and script.
 
 ## Verification limits and remaining submission work
 
 This independent pass did not rerun a fresh API extraction or live Snowflake queries. It reviewed the prior successful warehouse receipts and checked the original downloaded records against the exported aggregates. It did not assess a finished video, because no recording file is present in this project.
 
-The instructor and TA invitations are still pending acceptance as of this review. Their accounts are `adashofdata` and `Hibb-bb`; invitations have been sent with the owner-approved collaborator access.
+The instructor and TA invitations were pending acceptance when last checked on December 7; confirm their current access before submitting. Their accounts are `adashofdata` and `Hibb-bb`; invitations have been sent with the owner-approved collaborator access.
 
 Before final submission:
 

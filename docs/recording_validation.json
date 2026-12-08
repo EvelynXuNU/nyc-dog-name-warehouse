@@ -1,21 +1,22 @@
 {
   "status": "passed",
-  "narration_written_words": 275,
-  "target_duration": "2:40; actual narration must be rehearsed and timed",
+  "reviewed_on": "2026-12-08",
+  "narration_written_words": 283,
+  "word_count_method": "Whitespace-separated blockquoted narration",
+  "estimated_spoken_words": "approximately 310\u2013320 after expanding numbers and dbt",
+  "target_duration": "Approximately 2:40; rehearse with screen transitions and keep final video between 2 and 3 minutes",
   "checks": {
-    "city_share_1_26": true,
-    "zip_11370_count": true,
+    "luna_city_share_1_26": true,
+    "zip_11370_count_10_of_237": true,
     "zip_11370_share_4_22": true,
     "difference_2_96_pp": true,
     "zip_10025_luna_first": true,
     "zip_10025_luna_24": true,
-    "zip_10025_luna_1_11": true,
-    "zip_10025_luna_below_city": true,
-    "zip_10025_milo_above_city": true,
-    "dbt_22_pass": true,
-    "threshold_restored": true,
-    "video_required": true
-  },
-  "word_count_method": "Whitespace-separated words in blockquoted narration; numbers expand when spoken",
-  "estimated_spoken_words": 310
+    "zip_10025_luna_share_1_11": true,
+    "luna_below_citywide": true,
+    "milo_above_citywide": true,
+    "threshold_restored_before_finish": true,
+    "new_dashboard_labels_match": true,
+    "real_video_required": true
+  }
 }

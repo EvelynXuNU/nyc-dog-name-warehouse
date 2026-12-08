@@ -1,52 +1,51 @@
-# Recording script — target 2 minutes 40 seconds
+# Recording script — about 2 minutes 40 seconds
 
-Read only the blockquoted narration. Italic text gives screen directions. The narration is about 275 written words, or roughly 310 when numbers are read aloud. At about 130–135 words per minute, allow 20–30 seconds for screen transitions and demonstrations; aim for approximately 2:40–2:55. Rehearse once with a timer and keep the finished recording between 2 and 3 minutes.
+Use the narration as a starting point and say it in your own words. Read only the blockquotes; italic text describes what to show. Leave time for the clicks and scrolling. Rehearse once with a timer and keep the finished video between two and three minutes.
 
-## Prepare before recording
+## Set up
 
-- Open the dashboard, the GitHub README architecture diagram, and `docs/validation.json` in separate tabs. Avoid account settings, local profiles, private keys, and authentication windows.
-- In the dashboard, select **Luna**, set **Minimum eligible records per ZIP = 100**, select **Geographic view**, and leave **Choose a ZIP code = 10025**.
-- The figures below refer to the committed 2026 snapshot. If you refresh the pipeline, verify the numbers before using this script.
-- Speak in your own voice. The recording should explain your work as you would to an interviewer.
+- Open the dashboard and the README architecture diagram in separate tabs. Keep account settings and authentication screens out of the recording.
+- Start with **Luna**, **Minimum eligible records per ZIP = 100**, **Geographic view**, and **Choose a ZIP code = 10025**.
+- These examples use the committed 2026 snapshot. If the data is refreshed, check the numbers before recording.
 
-## 0:00–0:20 — Introduce the question
+## 0:00–0:20 — The question
 
-*Show the dashboard title and summary cards.*
+*Show the dashboard title and the finding about Luna.*
 
-> This is Good Names, New York, an end-to-end data pipeline exploring which dog names are especially popular in different NYC ZIP codes. The dataset contains license records, including renewals, so I’m comparing records rather than unique dogs.
+> I wanted to see whether New York's favorite dog names are also favorites in particular ZIP codes. Comparing raw counts would favor larger samples, so I compared each name's local share with its share across the city. The project is called Good Names, New York.
 
-## 0:20–0:50 — Explain the pipeline
+## 0:20–0:50 — The pipeline
 
-*Show the architecture diagram in the README.*
+*Switch to the README architecture diagram.*
 
-> Python downloads the 2026 extract from NYC Open Data in ordered pages. It checks the API row count and source update timestamp, then loads the original JSON into a Snowflake candidate table. Only a validated load becomes the active raw snapshot. dbt then builds three tables: cleaned staging records, local name counts, and the final comparison table.
+> Python downloads the data from NYC Open Data and checks that the download is complete. I load the original JSON into Snowflake, then use dbt to build three tables: staging records, local name counts, and a comparison table. The Streamlit app reads a saved aggregate export, so the demo uses a consistent snapshot and opens without a database login.
 
-## 0:50–1:15 — Explain the analytical and quality checks
+## 0:50–1:25 — The finding
 
-*Briefly show `docs/validation.json`, then return to the dashboard.*
+*Return to the dashboard and scroll to “Top names in this ZIP.” Keep ZIP 10025 selected. Point to Luna's bar and the citywide diamond, then Milo's.*
 
-> Both local and citywide shares use the same eligible population: usable names and ZIP codes matching the geographic reference. Names absent from a ZIP receive a zero count. All twenty-two dbt tests and twelve Python tests passed. A separate audit also matched every observed name-and-ZIP count to the original API records.
+> Here's the result I found interesting. In ZIP 10025, Luna ranks first, with twenty-four records. But its local share is 1.11 percent, slightly below the 1.26 percent citywide share. Milo's local share is above its citywide share. The bars and diamonds make that distinction visible: being a local favorite doesn't necessarily mean a name is unusually common there.
 
-## 1:15–1:55 — Demonstrate the map and filter
+## 1:25–2:00 — The map and sample size
 
-*Keep Luna selected. Show the map and the sentence identifying ZIP 11370. Hover over that area if convenient; the printed comparison above the map already shows its count and difference. Move the minimum from 100 to 500, then return it to 100.*
+*Scroll back to the map. Show the printed comparison for ZIP 11370. Move the minimum from 100 to 500, then return it to 100.*
 
-> Luna represents 1.26 percent of eligible citywide records. With the minimum set to one hundred, ZIP 11370 has ten Luna records out of 237: 4.22 percent locally. That is 2.96 percentage points above the citywide share. Raising the minimum hides smaller samples, but the citywide benchmark stays fixed.
+> The map shows where Luna is above or below that citywide share. In ZIP 11370, ten of 237 records are Luna: 4.22 percent, or 2.96 percentage points above the benchmark. That's only ten records, so sample size matters. Raising the minimum hides smaller samples, while the citywide comparison stays fixed.
 
-## 1:55–2:25 — Demonstrate the local top names
+## 2:00–2:25 — Two choices and the checks
 
-*Scroll to “Meet the local favorites.” Keep or reselect ZIP 10025. Point to the bars and diamond markers.*
+*Open “Data & methodology,” or briefly show the dbt model files in the repository.*
 
-> In ZIP 10025, bars show local shares and diamonds show citywide shares. Luna ranks first locally, with twenty-four records, but its 1.11 percent share is slightly below the citywide benchmark. Milo’s local share is above its citywide share. Being locally popular and being unusually concentrated are different questions.
+> One choice was to count license records, because renewals prevent treating every record as a different dog. I also kept zero counts for names absent from a ZIP. I checked the warehouse with dbt tests and matched every observed name-and-ZIP count back to the original download.
 
-## 2:25–2:40 — Close with the limitations
+## 2:25–2:40 — Close
 
-*Show “How to read this analysis,” or leave the local comparison chart visible.*
+*Leave the map visible or return to the README.*
 
-> The app reads a verified aggregate snapshot exported from Snowflake. ZCTAs approximate postal ZIP geography, and small samples can be volatile. These comparisons describe licensing records; they are not population estimates or significance tests.
+> The geographic areas approximate postal ZIP codes, and these results describe licensing records. The repository includes the pipeline, tests, and instructions to reproduce the dashboard.
 
-## Final checks before submitting
+## Before submitting
 
-- Ensure the final video contains both a pipeline explanation and an actual dashboard demonstration, lasts 2–3 minutes, and does not exceed 3 minutes.
-- The instructor and TA must accept their repository invitations, or otherwise have access, before grading. Verify access for `adashofdata` and `Hibb-bb`.
-- Submit the GitHub repository link and your narrated recording through Canvas. A script or screenshots do not replace the required video.
+- Check that your recording includes the pipeline and a live dashboard demonstration, has clear audio, and lasts 2–3 minutes without exceeding 3 minutes.
+- Confirm that the instructor and TA can access the private repository. Their invitations require acceptance.
+- Submit the repository link and narrated video through Canvas. The script and screenshots do not replace the required recording.
