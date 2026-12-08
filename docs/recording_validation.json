@@ -1,37 +1,30 @@
 {
   "status": "passed",
   "reviewed_on": "2026-12-08",
-  "narration_written_words": 300,
-  "word_count_method": "Whitespace-separated blockquoted narration; spoken numbers take additional time",
-  "target_duration": "About 2:45\u20133:00 including clicks; rehearse and time the actual recording",
+  "narration_written_words": 290,
+  "word_count_method": "Whitespace-separated blockquoted narration",
+  "target_duration": "About 2:40; actual recording must be timed and remain between 2 and 3 minutes",
   "demo_route": [
     "README architecture",
-    "Geographic view: where Luna stands out",
-    "Compare ZIP codes: size of the gaps",
-    "Top names in ZIP 10025: local rank versus citywide share"
+    "Dashboard map and filter",
+    "Local name comparison"
   ],
   "live_warehouse_or_api_rerun": false,
+  "independent_script_verdict": "Approved for factual accuracy; no further changes needed while user records",
   "checks": {
-    "citywide_luna_most_common": true,
     "citywide_luna_count_1173": true,
     "citywide_denominator_92995": true,
     "citywide_luna_share_1_26": true,
-    "zip_11370_highest_luna_share_at_minimum_100": true,
-    "zip_11370_luna_count_10": true,
-    "zip_11370_denominator_237": true,
-    "zip_11370_luna_share_4_22": true,
-    "zip_11370_difference_2_96_pp": true,
     "zip_10025_luna_first": true,
     "zip_10025_luna_count_24": true,
     "zip_10025_denominator_2156": true,
     "zip_10025_luna_share_1_11": true,
     "local_luna_share_below_citywide": true,
-    "minimum_kept_at_100": true,
-    "all_three_visualizations_have_purpose_and_finding": true,
+    "restore_filter_to_100": true,
+    "two_preloaded_tabs": true,
     "no_unimplemented_airflow_claim": true,
     "real_video_required": true,
     "tooltip_11377_rounded": true,
     "tooltip_calculation_retains_precision": true
-  },
-  "independent_script_verdict": "Approved: purposes, findings, figures, demo sequence, and timing; opening clarifies eligible records as suggested"
+  }
 }

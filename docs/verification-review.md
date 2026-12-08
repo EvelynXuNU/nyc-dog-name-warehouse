@@ -31,13 +31,11 @@ Stored evidence documents 22 passing dbt tests and a successful identical-snapsh
 
 ## Recording script improvement
 
-The revised script uses two loaded tabs and six short sections: a question about Luna's citywide popularity, the README pipeline diagram, the map, the ZIP comparison chart, the local top-names chart, and the conclusion. Each chart has an explicit purpose and finding: the map locates an above-citywide share, the ZIP bars measure the size of that gap, and the local chart distinguishes rank within a ZIP from a name's share compared with the city. Screen directions are separated from the spoken words.
+The final script uses two loaded tabs and five short sections: the README architecture diagram, the pipeline explanation, the dashboard map/filter, the local comparison chart, and the closing checks and limitations. Screen directions are separated from the spoken words. The narration contains 290 whitespace-delimited written words and targets about 2:40 with demonstrations; the actual recording must be rehearsed and timed.
 
-The narration contains 300 whitespace-delimited written words and targets 2:45–3:00 with demonstrations; spoken numbers take additional time, so the actual recording must be rehearsed and timed. The minimum sample size stays at 100 throughout. The separate verifier approved the story, numerical claims, chart explanations, demonstration sequence, and timing, and suggested clarifying the eligible population in the opening; that clarification is included.
+The separate verifier approved this frozen version for factual accuracy. It checked Luna's first-place rank and 24 records in ZIP 10025, the 1.11% local share and 1.26% citywide share, and the appendix denominators. The script explains that the bar and diamond compare percentages, while local rank compares names within one ZIP. It also explains the saved copy, renewals, and approximate ZIP geography in plain language.
 
-The checked examples are Luna's 10 of 237 records in ZIP 11370 (4.22% versus 1.26% citywide, a +2.96 percentage-point gap) and its first-place rank with 24 records in ZIP 10025 (1.11%, below its citywide share). This provides the central finding: a name can rank first within a ZIP while accounting for a smaller share there than across the city. The ending explains that the analysis counts licensing records, including renewals.
-
-See [the revised script](recording-guide.md) and [its factual checks](recording_validation.json). The separate verifier also approved the refreshed chart screenshots.
+See [the final script](recording-guide.md) and [its factual checks](recording_validation.json). The separate verifier also approved the refreshed chart screenshots.
 
 ## Tooltip precision correction
 

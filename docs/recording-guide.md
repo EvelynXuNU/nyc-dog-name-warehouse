@@ -1,57 +1,52 @@
-# Walkthrough: from a citywide favorite to local differences
+# Clear walkthrough script — about 2 minutes 40 seconds
 
-Use two loaded browser tabs: the [README architecture diagram](https://github.com/EvelynXuNU/nyc-dog-name-warehouse#how-it-works) and the dashboard. Read only the blockquotes. The narration is about 300 written words; aim for 2:45–3:00 including clicks, and rehearse with the numbers spoken aloud. Each visualization answers a different question: **where a name stands out, how large the difference is, and which names lead within one ZIP**.
+Read the blockquoted narration. The italic directions are actions, not words to read aloud. You only need two loaded tabs: the [README diagram](https://github.com/EvelynXuNU/nyc-dog-name-warehouse#how-it-works) and the dashboard. Rehearse at a comfortable pace and keep the final video between two and three minutes.
 
-Start with **Luna**, **Minimum eligible records per ZIP = 100**, **Geographic view**, and **Choose a ZIP code = 10025**. Keep the minimum at 100 throughout this recording so all examples remain comparable. Read the printed finding for ZIP 11370; avoid hovering over a different ZIP while explaining that example.
+Start with **Luna**, **Minimum eligible records per ZIP = 100**, **Geographic view**, and **Choose a ZIP code = 10025**. The figures below refer to the committed 2026 snapshot.
 
-## 1. Start on the README diagram — about 20 seconds
+## 1. Start on the README diagram — about 15 seconds
 
-> Luna is the most common name among the eligible records. That made me wonder: is it especially popular everywhere, or do some ZIP codes tell a different story? This dashboard compares local popularity with the citywide pattern.
+> My project looks at which dog names are popular in different parts of New York City. I wanted to compare how common a name is in one ZIP code with how common it is across the city.
 
-## 2. Explain how the data gets there — about 30 seconds
+## 2. Explain the pipeline — about 40 seconds
 
-*Follow the diagram from the API to Streamlit.*
+*Stay on the diagram and follow the arrows from the API to the dashboard.*
 
-> Python downloads the 2026 snapshot from NYC Open Data and checks completeness. Snowflake stores the original records. Then three dbt tables clean the names and ZIP codes, calculate local percentages, and add citywide comparisons. Streamlit displays a saved export of those results. I also checked the exported counts against the original download.
-
-## 3. Switch to the dashboard: the map answers “where?” — about 35 seconds
-
-*Keep Luna selected and the minimum at 100. Point to the printed finding above the map.*
-
-> The map answers where Luna stands out. Teal means its local percentage is above the citywide percentage; rust means below. I’ve hidden ZIPs with fewer than a hundred eligible records to reduce small-sample noise.
+> The data comes from NYC Open Data. Python downloads it and checks that all the records arrived. I load the original records into Snowflake, then use dbt to create three tables.
 >
-> In ZIP 11370, Luna accounts for 4.22 percent of eligible records, compared with 1.26 percent citywide. This is based on ten Luna records out of 237, so the sample size matters.
+> The first cleans up names and ZIP codes and marks records we can’t use. The second counts names in each ZIP and calculates their percentages. The third adds the citywide percentage for each name. Streamlit uses these results for the dashboard.
 
-## 4. Click “Compare ZIP codes”: this answers “how big is the difference?” — about 25 seconds
+## 3. Switch to the dashboard and show the map — about 40 seconds
 
-> The comparison chart answers how large those differences are. Right of zero means above citywide; left means below. ZIP 11370 is about three percentage points above the benchmark. The map shows location; these bars make the size of the gaps easier to compare.
+*Keep Luna selected. Change the minimum from 100 to 500, then back to 100.*
 
-## 5. Scroll to “Top names in this ZIP”: this answers “which names lead locally?” — about 35 seconds
-
-*Choose ZIP 10025. Point to Luna’s bar and diamond.*
-
-> The last chart asks which names lead within one ZIP. Bars show local percentages; diamonds show citywide percentages.
+> Here I’ve selected Luna. Across the records included in this project, 1.26 percent have the name Luna. The map shows where Luna is more or less common than that percentage.
 >
-> In ZIP 10025, Luna ranks first with twenty-four records. But its local percentage is 1.11 percent, below 1.26 percent citywide. So even the top-ranked name here is less common, proportionally, than across the city.
+> The minimum-sample filter lets me hide ZIP codes with fewer records. I’ll change it from one hundred to five hundred. The citywide percentage stays the same, and I’ll switch it back to one hundred.
+
+## 4. Scroll to “Top names in this ZIP” — about 40 seconds
+
+*Select ZIP 10025. Point to Luna’s bar and diamond.*
+
+> In ZIP 10025, Luna is first with twenty-four records. That is 1.11 percent of this ZIP’s records. The diamond shows the citywide percentage of 1.26 percent.
 >
-> That is the distinction these charts reveal: ranking first locally and standing out against the city are two different things.
+> So Luna is the most popular name within this ZIP, but a slightly smaller percentage of records here are Luna than in the city overall. The bar and diamond let us compare those two percentages.
 
-## 6. Finish — about 15 seconds
+## 5. Finish with the chart visible — about 25 seconds
 
-*Leave the local comparison chart visible.*
+> I checked that the dashboard’s numbers match the original data. This is a saved copy of the data, so live updates are not part of this demo.
+>
+> I’m counting license records because one dog can appear again when its license is renewed. The map uses approximate ZIP areas. The README explains how to run the project.
 
-> These results describe license records, including renewals, rather than unique dogs. Together, the charts show where a name stands out, by how much, and how that differs from its local rank.
+## What the local comparison means
 
-## What to emphasize
+These are two different comparisons:
 
-| Visualization | Question | Finding to show | Meaning |
-|---|---|---|---|
-| Map | Where does Luna stand out? | ZIP 11370 has a 4.22% local share versus 1.26% citywide. | A citywide favorite varies across places. |
-| ZIP comparison chart | How large is the difference? | ZIP 11370 is +2.96 percentage points, or about three points, above the benchmark. | The bars make the gaps easier to compare on one scale. |
-| Local top-ten chart | Which names lead within a ZIP? | In ZIP 10025, Luna ranks first with 24 records but has a 1.11% share, below 1.26% citywide. | Local rank and an above-citywide share are different measures. |
+- **Rank within ZIP 10025:** Luna has 24 records, more than any other name in that ZIP.
+- **Percentage across places:** 24 of 2,156 records in that ZIP are Luna, or 1.11%. Citywide, 1,173 of 92,995 eligible records are Luna, or 1.26%.
 
-All citywide percentages use the same eligible population as the local comparisons. The map uses approximate ZIP areas. These figures refer to the committed 2026 extract.
+Luna can rank first locally while representing a slightly smaller percentage locally than citywide. The bar shows 1.11%; the diamond shows 1.26% on the same scale. You do not need to explain Milo or read the large denominators during the recording.
 
 ## Before submitting
 
-Rehearse with the actual clicks and scrolling, time the finished video, and keep it between two and three minutes. Check clear audio and a visible dashboard demonstration. Confirm instructor and TA access, then submit the repository link and the actual narrated recording through Canvas. The script and screenshots do not replace the required video.
+Check the actual duration, clear audio, and a visible dashboard demonstration. Confirm that `adashofdata` and `Hibb-bb` can access the repository, then submit the repository link and your narrated video through Canvas. The script and screenshots do not replace the required recording.
